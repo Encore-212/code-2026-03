@@ -26,9 +26,8 @@ def make_paths(fold_idx: int):
     roc_npz_path = os.path.join(roc_save_dir, "roc_cache", DATASET_NAME, MODEL_NAME)
     # == == == == ==  == == == == ==
     model_dir = os.path.join(BASE_DIR,"model_dict", "Net", MODEL_NAME)
-    model_path = os.path.join(model_dir, f"model_fold{fold_idx}.pth")
+    model_path = os.path.join(model_dir, f"model_fold{fold_idx}_epoch200.pth")
     metrics_path = os.path.join(BASE_DIR,"model_dict", "Net","Pvalue_metrics", MODEL_NAME)
-    # 保证目录存在
     os.makedirs(roc_npz_path, exist_ok=True)
     os.makedirs(model_dir, exist_ok=True)
     os.makedirs(metrics_path, exist_ok=True)
@@ -41,7 +40,7 @@ class CMDCMFCCAllDataset(Dataset):
             ID = sample["ID"]
             label = sample["label"]
             pattern = os.path.join(feature_dir, f"{ID}_Q*.npy")
-            matched_files = glob.glob(pattern)
+            matched_files = sorted(glob.glob(pattern))
             for file_path in matched_files:
                 self.data_entries.append((file_path, label))
     def __len__(self):
@@ -84,7 +83,7 @@ def valid_with_scores(model, device, valid_loader):
     return all_trues, all_predicted, all_scores
 
 def run_five_fold(random_seed, run_time, config: dict, json_path, feature_dir,
-                  batch_size=32, num_epochs=200, lr=0.00141, clip=1.0, optim_name='Adam'):
+                  batch_size=32, num_epochs=200, lr=0.001, clip=1.0, optim_name='Adam'):
     with open(json_path, 'r') as f:
         folds = json.load(f)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -120,6 +119,7 @@ def run_five_fold(random_seed, run_time, config: dict, json_path, feature_dir,
         sample_input, _ = next(iter(train_loader))
         sample_input = sample_input.to(device)
         # 计算复杂度
+        complexity_info = None
         if THOP_AVAILABLE:
             try:
                 # 用副本统计复杂度，避免污染原模型
@@ -138,9 +138,9 @@ def run_five_fold(random_seed, run_time, config: dict, json_path, feature_dir,
             all_train_labels = [item['label'] for item in split['train']]
             class_weights = compute_class_weight('balanced', classes=np.unique(all_train_labels), y=all_train_labels)
             class_weights = torch.tensor(class_weights, dtype=torch.float32).to(device)
-            criterion = nn.CrossEntropyLoss(weight=class_weights)
+            criterion = nn.CrossEntropyLoss()
             optimizer = getattr(optim, optim_name)(model.parameters(), lr=lr)
-            best_val_acc = 0.0
+            assert num_epochs == 200, "CMDC requires exactly 200 epochs"
             for epoch in range(num_epochs):
                 model.train()
                 for batch_idx, (inputs, targets) in enumerate(train_loader):
@@ -153,15 +153,7 @@ def run_five_fold(random_seed, run_time, config: dict, json_path, feature_dir,
                     optimizer.step()
 
                 # 验证并获取预测概率
-                model.eval()
-                val_trues, val_predicted, _ = valid_with_scores(model, device, test_loader)
-                val_acc = accuracy_score(val_trues, val_predicted)
-
-                if val_acc >= best_val_acc:
-                    best_val_acc = val_acc
-                    torch.save(model.state_dict(), model_path)
-                    logging.info(f"[Fold {fold_index}] Epoch {epoch}: 保存当前最优模型到 {model_path}")
-            # 加载最佳模型以进行最终测试
+            torch.save(model.state_dict(), model_path)
             model.load_state_dict(torch.load(model_path, map_location=device))
             model.eval()
         # ====== 双流相似度统计（Fold级，权重确定后，最终测试前）======
