@@ -1,0 +1,217 @@
+/home/dabria/miniconda3/envs/ABAFnet/bin/python /mnt/d/project/ABAFnet-main/experiments/train_cmdc.py 
+/home/dabria/miniconda3/envs/ABAFnet/lib/python3.9/site-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+
+============================================================
+Processing fold: Fold 1
+============================================================
+>>> Loaded existing model for fold Fold 1
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_w0.1_0.2_0.6_0.1_Fold 1_test_seed99.npz
+
+===== Results for fold Fold 1 =====
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.4811
+Precision : 0.3882
+Recall    : 0.9167
+F1 Score  : 0.5455
+AUROC     : 0.6122
+AUPRC     : 0.4199
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.5001
+MSE       : 0.2501
+RMSE      : 0.5001
+RRMSE     : 1.4726
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.857     0.257     0.396       140
+    Depressed      0.388     0.917     0.545        72
+
+     accuracy                          0.481       212
+    macro avg      0.623     0.587     0.471       212
+ weighted avg      0.698     0.481     0.446       212
+
+
+============================================================
+Processing fold: Fold 2
+============================================================
+>>> Loaded existing model for fold Fold 2
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_w0.1_0.2_0.6_0.1_Fold 2_test_seed99.npz
+
+===== Results for fold Fold 2 =====
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.7116
+Precision : 0.8462
+Recall    : 0.1549
+F1 Score  : 0.2619
+AUROC     : 0.7680
+AUPRC     : 0.6485
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.4990
+MSE       : 0.2490
+RMSE      : 0.4990
+RRMSE     : 1.5110
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.703     0.986     0.821       144
+    Depressed      0.846     0.155     0.262        71
+
+     accuracy                          0.712       215
+    macro avg      0.775     0.571     0.541       215
+ weighted avg      0.750     0.712     0.636       215
+
+
+============================================================
+Processing fold: Fold 3
+============================================================
+>>> Loaded existing model for fold Fold 3
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_w0.1_0.2_0.6_0.1_Fold 3_test_seed99.npz
+
+===== Results for fold Fold 3 =====
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.7783
+Precision : 0.6719
+Recall    : 0.6232
+F1 Score  : 0.6466
+AUROC     : 0.7947
+AUPRC     : 0.6723
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.4561
+MSE       : 0.2121
+RMSE      : 0.4605
+RRMSE     : 1.4149
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.824     0.853     0.838       143
+    Depressed      0.672     0.623     0.647        69
+
+     accuracy                          0.778       212
+    macro avg      0.748     0.738     0.743       212
+ weighted avg      0.775     0.778     0.776       212
+
+
+============================================================
+Processing fold: Fold 4
+============================================================
+>>> Loaded existing model for fold Fold 4
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_w0.1_0.2_0.6_0.1_Fold 4_test_seed99.npz
+
+===== Results for fold Fold 4 =====
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.7277
+Precision : 0.5600
+Recall    : 0.8000
+F1 Score  : 0.6588
+AUROC     : 0.7891
+AUPRC     : 0.6732
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.3906
+MSE       : 0.1881
+RMSE      : 0.4337
+RRMSE     : 1.3196
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.876     0.692     0.773       143
+    Depressed      0.560     0.800     0.659        70
+
+     accuracy                          0.728       213
+    macro avg      0.718     0.746     0.716       213
+ weighted avg      0.772     0.728     0.736       213
+
+
+============================================================
+Processing fold: Fold 5
+============================================================
+>>> Loaded existing model for fold Fold 5
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_w0.1_0.2_0.6_0.1_Fold 5_test_seed99.npz
+
+===== Results for fold Fold 5 =====
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.6351
+Precision : 0.4681
+Recall    : 0.6197
+F1 Score  : 0.5333
+AUROC     : 0.6673
+AUPRC     : 0.5056
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.4942
+MSE       : 0.2446
+RMSE      : 0.4946
+RRMSE     : 1.4699
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.769     0.643     0.700       140
+    Depressed      0.468     0.620     0.533        71
+
+     accuracy                          0.635       211
+    macro avg      0.619     0.631     0.617       211
+ weighted avg      0.668     0.635     0.644       211
+
+
+📊 Overall Results (All folds combined)
+============================================================
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.6670
+Precision : 0.4989
+Recall    : 0.6232
+F1 Score  : 0.5542
+AUROC     : 0.7115
+AUPRC     : 0.5485
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.4680
+MSE       : 0.2288
+RMSE      : 0.4783
+RRMSE     : 1.4404
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.786     0.689     0.734       710
+    Depressed      0.499     0.623     0.554       353
+
+     accuracy                          0.667      1063
+    macro avg      0.643     0.656     0.644      1063
+ weighted avg      0.691     0.667     0.674      1063
+
+>>> ROC数据已保存: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_5fold_merged_overall_seed99.npz
+>>> Statistics saved: roc_cache/CMDC/2026_12_09_11_03/ABAFnet_CMDC_5fold_stats_seed99.npz
+
+============================================================
+✅ Five-fold cross validation completed!
+Results saved in: roc_cache/CMDC/2026_12_09_11_03
+============================================================
+
+Process finished with exit code 0
