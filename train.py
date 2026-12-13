@@ -32,6 +32,7 @@ def main():
     print('.........................Parsing ......')
     run_time = datetime.now().strftime("%Y%m%d_%H%M%S")
     random_seed = random.randint(0, 1000000)
+    # SEEDS = [42, 3407, 2023, 2024, 769717]
     seed_everything(random_seed)
     train_main(config, random_seed,run_time)
 
