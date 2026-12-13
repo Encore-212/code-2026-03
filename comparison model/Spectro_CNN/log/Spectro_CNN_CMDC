@@ -1,0 +1,65 @@
+===== Fold 1 =====
+Model for Fold 1 already exists. Loading and skipping training...
+
+📈 Fold 详细结果:
+>>> ROC数据已保存: roc_cache\DNDNet\CMDC\2026_12_09_10_08\DNDNet_CMDC_test_fold1.npz
+
+===== Fold 2 =====
+Model for Fold 2 already exists. Loading and skipping training...
+
+📈 Fold 详细结果:
+>>> ROC数据已保存: roc_cache\DNDNet\CMDC\2026_12_09_10_08\DNDNet_CMDC_test_fold2.npz
+
+===== Fold 3 =====
+Model for Fold 3 already exists. Loading and skipping training...
+
+📈 Fold 详细结果:
+运行   train_dndnet_cmdc.py         RMSE: 0.2374
+>>> ROC数据已保存: roc_cache\DNDNet\CMDC\2026_12_09_10_08\DNDNet_CMDC_test_fold3.npz
+
+===== Fold 4 =====
+Model for Fold 4 already exists. Loading and skipping training...
+
+📈 Fold 详细结果:
+>>> ROC数据已保存: roc_cache\DNDNet\CMDC\2026_12_09_10_08\DNDNet_CMDC_test_fold4.npz
+
+===== Fold 5 =====
+Model for Fold 5 already exists. Loading and skipping training...
+
+📈 Fold 详细结果:
+>>> ROC数据已保存: roc_cache\DNDNet\CMDC\2026_12_09_10_08\DNDNet_CMDC_test_fold5.npz
+
+============================================================
+📦 正在保存五折合并的ROC数据...
+
+============================================================
+📊 五折合并总体结果
+============================================================
+-----------------------------------
+CLASSIFICATION METRICS:
+Accuracy  : 0.9417
+Precision : 0.9369
+Recall    : 0.8839
+F1 Score  : 0.9096
+AUROC     : 0.9493
+AUPRC     : 0.9148
+-----------------------------------
+REGRESSION METRICS:
+MAE       : 0.0584
+MSE       : 0.0563
+RMSE      : 0.2374
+RRMSE     : 0.7148
+-----------------------------------
+
+Classification Report:
+
+               precision    recall  f1-score   support
+
+Non-Depressed      0.944     0.970     0.957       710
+    Depressed      0.937     0.884     0.910       353
+
+     accuracy                          0.942      1063
+    macro avg      0.940     0.927     0.933      1063
+ weighted avg      0.942     0.942     0.941      1063
+
+
