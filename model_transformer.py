@@ -104,9 +104,9 @@ class RAudioTrans(nn.Module):
         self.transformer_encoder = nn.TransformerEncoder(self.createlayer, self.num_layers)
 
     def forward(self, src, mask=None):
-        src = src.squeeze()
+        src = src.squeeze(1)
         x_pool = self.maxpool(src)
-        x_permute = x_pool.squeeze().permute(2, 0, 1)
+        x_permute = x_pool.permute(2, 0, 1)
         x_pos = self.pos_encoder(x_permute)
         transformer_out = self.transformer_encoder(x_pos, mask=mask)
         transformer_out = transformer_out.mean(dim=0)
