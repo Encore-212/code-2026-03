@@ -135,5 +135,3 @@ class SParallelCNN(nn.Module):
             '''
             return x_combined, output1_x, output2_x
         return x_combined
-
-
